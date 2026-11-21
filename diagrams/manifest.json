@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "foodly-notes-ecosystem",
+    "title": "Foodly Notes · recetas, traducciones y estado local",
+    "type": "architecture",
+    "source": "foodly-notes-ecosystem.architecture.json",
+    "artifact": "rendered/foodly-notes-ecosystem.html",
+    "preview": "rendered/foodly-notes-ecosystem.png",
+    "specificationSha256": "ed3a8beaa6d56918813aae176216756e9761c39644a0b1e78d5ff5d294ae57fe",
+    "artifactSha256": "2bea6550034e7314ab72df7feae5a32db9449a6371807b483aac2d6ddb93edb7",
+    "previewSha256": "a447b7e4f6814cf3ad34cc2851d634989136df7be945e4e4ad64e307570974a2",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/foodly-notes-api-cloud.git",
+      "revision": "3904b584b4a3f84fb82bce2936b21f9507bc0c9e"
+    }
+  }
+]

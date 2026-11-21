@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Foodly Notes · recetas, traducciones y estado local",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/foodly-notes-api-cloud.git",
+      "revision": "3904b584b4a3f84fb82bce2936b21f9507bc0c9e"
+    },
+    "output": "diagrams/rendered/foodly-notes-ecosystem.html"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Foodly Notes",
+      "sublabel": "Angular · Ionic · Capacitor",
+      "pos": [
+        45,
+        165
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Responsabilidades del cliente"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "Estado local",
+      "sublabel": "Favoritos y listas de compras",
+      "pos": [
+        45,
+        340
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Datos del dispositivo"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API Gateway + Lambda",
+      "sublabel": "Salud, catálogo, detalle e ingredientes",
+      "pos": [
+        385,
+        165
+      ],
+      "size": [
+        250,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 7,
+          "end_line": 13,
+          "label": "API Cloud y grupos Lambda"
+        }
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Recetas, caché y presupuestos",
+      "pos": [
+        775,
+        45
+      ],
+      "size": [
+        235,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Persistencia y cuotas"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "type": "external",
+      "label": "Spoonacular",
+      "sublabel": "Búsqueda y datos de recetas",
+      "pos": [
+        775,
+        165
+      ],
+      "size": [
+        235,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Proveedor de recetas"
+        }
+      ]
+    },
+    {
+      "id": "translate",
+      "type": "external",
+      "label": "Azure Translator",
+      "sublabel": "Traduce contenido de recetas",
+      "pos": [
+        775,
+        285
+      ],
+      "size": [
+        235,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Proveedor de traducción"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-state",
+      "from": "app",
+      "to": "local",
+      "label": "Guarda en el dispositivo",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "http",
+      "from": "app",
+      "to": "api",
+      "label": "Consulta la API",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cache",
+      "from": "api",
+      "to": "mongo",
+      "label": "Lee y persiste"
+    },
+    {
+      "id": "source",
+      "from": "api",
+      "to": "recipes",
+      "label": "Consulta recetas"
+    },
+    {
+      "id": "translation",
+      "from": "api",
+      "to": "translate",
+      "label": "Traduce contenido"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Estado del cliente",
+      "items": [
+        "La app guarda favoritos, listas de compras y preferencias de interfaz en el dispositivo."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Responsabilidad de la API",
+      "items": [
+        "El backend normaliza recetas y concentra credenciales, caché y presupuestos de proveedores."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Recuperación",
+      "items": [
+        "La API NestJS conserva el mismo contrato para los clientes."
+      ]
+    }
+  ]
+}
