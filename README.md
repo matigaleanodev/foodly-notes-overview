@@ -38,7 +38,7 @@ This repository describes the complete Foodly Notes system. Application and infr
 ## How it fits together
 
 <p align="center">
-  <img src="diagrams/architecture.en.svg" alt="Foodly Notes architecture: web and Android clients call Cloudflare, API Gateway and Lambda, which use MongoDB, Spoonacular, Azure Translator and SSM Parameter Store" width="100%">
+  <img src="diagrams/rendered/foodly-notes.architecture.en.svg" alt="Foodly Notes architecture: web and Android clients call Cloudflare, API Gateway and Lambda, which use MongoDB, Spoonacular, Azure Translator and SSM Parameter Store" width="100%">
 </p>
 
 Both clients call one public API at `api.foodlynotes.app`. Cloudflare sits in front of API Gateway, which routes requests to four Lambda groups: health, catalog, detail and ingredients. The API is the only component that talks to Spoonacular and Azure Translator, so provider credentials, caching and quotas stay on the server. Favorites and the shopping list never leave the device.
@@ -53,4 +53,4 @@ Both clients call one public API at `api.foodlynotes.app`. Cloudflare sits in fr
 - **Providers:** Spoonacular for recipe data and Azure Translator for recipe translation.
 - **Delivery:** GitHub Actions for both repositories, with AWS CDK and OIDC for the API.
 
-The diagram sources are the SVG files in [`diagrams/`](diagrams), editable as text.
+The diagram is generated with Archify from [its JSON source](diagrams/foodly-notes.architecture.en.json). The [interactive viewer](diagrams/rendered/foodly-notes.architecture.en.html) opens once downloaded, since GitHub shows HTML as source.

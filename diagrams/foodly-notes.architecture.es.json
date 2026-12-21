@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Foodly Notes · arquitectura del sistema",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "foodly-notes.architecture.es.html",
+    "viewBox": [
+      1210,
+      640
+    ]
+  },
+  "components": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "App web",
+      "sublabel": "Angular · Ionic · Firebase Hosting",
+      "brand": "angular",
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "android",
+      "type": "frontend",
+      "label": "App Android",
+      "sublabel": "Capacitor · Google Play",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "Almacenamiento local",
+      "sublabel": "Favoritos · lista de compras · idioma",
+      "pos": [
+        40,
+        370
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "Cloudflare",
+      "sublabel": "api.foodlynotes.app",
+      "brand": "cloudflare",
+      "pos": [
+        340,
+        135
+      ],
+      "size": [
+        200,
+        78
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "API Gateway",
+      "sublabel": "HTTP API · CORS · throttling",
+      "pos": [
+        610,
+        70
+      ],
+      "size": [
+        250,
+        78
+      ]
+    },
+    {
+      "id": "lambda",
+      "type": "backend",
+      "label": "Lambda · Node.js 24",
+      "sublabel": "health · catalog · detail · ingredients",
+      "pos": [
+        610,
+        210
+      ],
+      "size": [
+        250,
+        78
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "ssm",
+      "type": "security",
+      "label": "SSM Parameter Store",
+      "sublabel": "Configuración de runtime",
+      "pos": [
+        610,
+        370
+      ],
+      "size": [
+        250,
+        78
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Recetas · traducciones · cuotas",
+      "brand": "mongodb",
+      "pos": [
+        930,
+        70
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "spoon",
+      "type": "external",
+      "label": "Spoonacular",
+      "sublabel": "Datos de recetas",
+      "pos": [
+        930,
+        210
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "azure",
+      "type": "external",
+      "label": "Azure Translator",
+      "sublabel": "Traducción de recetas",
+      "pos": [
+        930,
+        350
+      ],
+      "size": [
+        240,
+        78
+      ]
+    },
+    {
+      "id": "actions",
+      "type": "messagebus",
+      "label": "GitHub Actions",
+      "sublabel": "Firebase Hosting · Google Play",
+      "brand": "github-actions",
+      "pos": [
+        300,
+        520
+      ],
+      "size": [
+        260,
+        78
+      ]
+    },
+    {
+      "id": "cdk",
+      "type": "cloud",
+      "label": "AWS CDK",
+      "sublabel": "OIDC · change sets",
+      "pos": [
+        610,
+        520
+      ],
+      "size": [
+        250,
+        78
+      ]
+    },
+    {
+      "id": "nest",
+      "type": "backend",
+      "label": "foodly-notes-api",
+      "sublabel": "NestJS · mismo contrato HTTP",
+      "pos": [
+        930,
+        520
+      ],
+      "size": [
+        240,
+        78
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Clientes",
+      "wraps": [
+        "web",
+        "android",
+        "local"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "AWS",
+      "wraps": [
+        "gateway",
+        "lambda",
+        "ssm"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "web-edge",
+      "from": "web",
+      "to": "edge",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "android-edge",
+      "from": "android",
+      "to": "edge",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "android-local",
+      "from": "android",
+      "to": "local",
+      "label": "guarda en el dispositivo",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gateway",
+      "from": "edge",
+      "to": "gateway",
+      "label": "encabezado de origen",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gateway-lambda",
+      "from": "gateway",
+      "to": "lambda",
+      "label": "4 grupos",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lambda-ssm",
+      "from": "lambda",
+      "to": "ssm",
+      "label": "lee",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "lambda-mongo",
+      "from": "lambda",
+      "to": "mongo",
+      "label": "lee y guarda"
+    },
+    {
+      "id": "lambda-spoon",
+      "from": "lambda",
+      "to": "spoon",
+      "label": "consulta recetas",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight"
+    },
+    {
+      "id": "lambda-azure",
+      "from": "lambda",
+      "to": "azure",
+      "label": "traduce"
+    },
+    {
+      "id": "actions-cdk",
+      "from": "actions",
+      "to": "cdk",
+      "label": "API"
+    },
+    {
+      "id": "cdk-lambda",
+      "from": "cdk",
+      "to": "lambda",
+      "label": "despliega",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          578,
+          559
+        ],
+        [
+          578,
+          249
+        ]
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Estado del cliente",
+      "items": [
+        "Favoritos, lista de compras e idioma de la interfaz quedan en el dispositivo. No hay cuentas de usuario."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Límite de la API",
+      "items": [
+        "Solo la API habla con Spoonacular y Azure Translator, y concentra credenciales, caché y cuotas."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Recuperación",
+      "items": [
+        "foodly-notes-api implementa el mismo contrato HTTP con NestJS y no atiende tráfico de producción."
+      ]
+    }
+  ]
+}

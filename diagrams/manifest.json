@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "foodly-notes.architecture.es",
+    "title": "Foodly Notes · arquitectura del sistema",
+    "type": "architecture",
+    "locale": "es",
+    "generator": "archify 3.4.0",
+    "source": "foodly-notes.architecture.es.json",
+    "artifact": "rendered/foodly-notes.architecture.es.html",
+    "preview": "rendered/foodly-notes.architecture.es.svg",
+    "specificationSha256": "50ad8968565d0f84039897b5a9e76121ac2d5a8b306dbca7762b39ea04bf0d34",
+    "artifactSha256": "8f0ffcc26b58c1aed1fd01f143388a41c0c75f94d7a66a117184aaff86476597",
+    "previewSha256": "d49729be7cbdf9be9b681ba2edccc9a1436c7032d1c9472c0cea40ed140dc4a2"
+  },
+  {
+    "slug": "foodly-notes.architecture.en",
+    "title": "Foodly Notes · system architecture",
+    "type": "architecture",
+    "locale": "en",
+    "generator": "archify 3.4.0",
+    "source": "foodly-notes.architecture.en.json",
+    "artifact": "rendered/foodly-notes.architecture.en.html",
+    "preview": "rendered/foodly-notes.architecture.en.svg",
+    "specificationSha256": "01f8761d44f4173409e9effacd506e98862b932662a4caf9009aa634df8e9e8d",
+    "artifactSha256": "b1ef9a0c43d31e61c4bf54c52d1f823735be838b542ffb4d595d82e2a9e71396",
+    "previewSha256": "bed39cfd105a8e563af2e131d765144799c2e1eb562ff7cdf74cbf3ec5305e1d"
+  }
+]
