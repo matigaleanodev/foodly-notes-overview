@@ -2,6 +2,8 @@
   <img src="assets/header.png" alt="Foodly Notes" width="100%">
 </p>
 
+# Foodly Notes Overview
+
 <p align="center">
   <strong>A recipe notebook for web and Android: daily recipes, search, favorites and a shopping list, in English and Spanish.</strong>
 </p>
