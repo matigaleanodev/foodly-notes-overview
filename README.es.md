@@ -2,6 +2,8 @@
   <img src="assets/header.png" alt="Foodly Notes" width="100%">
 </p>
 
+# Foodly Notes · Visión general
+
 <p align="center">
   <strong>Un recetario para web y Android: recetas del día, búsqueda, favoritos y lista de compras, en español e inglés.</strong>
 </p>

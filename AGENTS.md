@@ -1,4 +1,4 @@
-# foodly-notes-platform
+# foodly-notes-overview
 
 Si existe un workspace padre con AGENTS.md, leerlo explícitamente antes de editar. Este repositorio documenta arquitectura y debe poder consultarse sin acceso a ese workspace.
 
